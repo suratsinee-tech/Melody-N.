@@ -125,23 +125,23 @@ export const Hero: React.FC<HeroProps> = ({ onSelectTrack, onNavigateSection }) 
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-neutral-950/90 via-neutral-950/40 to-transparent pointer-events-none"></div>
             <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-neutral-950/60 to-transparent pointer-events-none"></div>
 
-            {/* Top Toolbar Overlay */}
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-              <span className="bg-neutral-950/85 backdrop-blur-md text-amber-200/90 border border-amber-500/30 font-mono text-xs font-bold px-3.5 py-1 rounded-full uppercase shadow">
+            {/* Top Toolbar Overlay - Compact and unobtrusive */}
+            <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between z-10 pointer-events-none">
+              <span className="bg-neutral-950/85 backdrop-blur-md text-amber-200/90 border border-amber-500/30 font-mono text-[10px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full uppercase shadow pointer-events-auto">
                 {activeSlide.tag || `สไลด์ ${activeSlideIndex + 1}/${slideshowList.length}`}
               </span>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 pointer-events-auto">
                 <button
                   type="button"
                   onClick={() => setIsAutoSlide(!isAutoSlide)}
-                  className={`text-xs font-mono font-bold px-3 py-1 rounded-full backdrop-blur-md transition-all border ${
+                  className={`text-[10px] sm:text-xs font-mono font-bold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full backdrop-blur-md transition-all border ${
                     isAutoSlide
                       ? 'bg-red-950/90 border-red-500 text-red-300'
                       : 'bg-neutral-950/85 border-neutral-700 text-neutral-400'
                   }`}
                 >
-                  {isAutoSlide ? 'Auto-Slide ON' : 'Paused'}
+                  {isAutoSlide ? 'Auto ON' : 'Paused'}
                 </button>
               </div>
             </div>
@@ -150,23 +150,23 @@ export const Hero: React.FC<HeroProps> = ({ onSelectTrack, onNavigateSection }) 
             <button
               type="button"
               onClick={() => setActiveSlideIndex((prev) => (prev - 1 + slideshowList.length) % slideshowList.length)}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-neutral-950/75 hover:bg-neutral-900 border border-neutral-700/80 text-white opacity-85 hover:opacity-100 transition-all cursor-pointer z-10 shadow-lg"
+              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-neutral-950/60 hover:bg-neutral-900 border border-neutral-700/60 text-white/90 hover:text-white transition-all cursor-pointer z-10 shadow-lg"
               title="รูปก่อนหน้า"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
 
             <button
               type="button"
               onClick={() => setActiveSlideIndex((prev) => (prev + 1) % slideshowList.length)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-neutral-950/75 hover:bg-neutral-900 border border-neutral-700/80 text-white opacity-85 hover:opacity-100 transition-all cursor-pointer z-10 shadow-lg"
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-neutral-950/60 hover:bg-neutral-900 border border-neutral-700/60 text-white/90 hover:text-white transition-all cursor-pointer z-10 shadow-lg"
               title="รูปถัดไป"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
 
-            {/* Slide Title Bottom Overlay */}
-            <div className="absolute bottom-4 left-4 right-4 z-10 bg-neutral-950/90 backdrop-blur-md border border-neutral-800/80 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            {/* Slide Title Bottom Overlay - HIDDEN on mobile to prevent blocking photo, shown on tablet/desktop */}
+            <div className="hidden sm:flex absolute bottom-4 left-4 right-4 z-10 bg-neutral-950/90 backdrop-blur-md border border-neutral-800/80 rounded-2xl p-4 flex-row items-center justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                   <span>{activeSlide.title}</span>
@@ -179,7 +179,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectTrack, onNavigateSection }) 
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 self-end sm:self-auto">
+              <div className="flex items-center gap-2 self-auto">
                 <button
                   type="button"
                   onClick={handlePlaySlideSong}
@@ -206,7 +206,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectTrack, onNavigateSection }) 
             </div>
           </div>
 
-          {/* Indicator Navigation Dots (Supports 10+ slides) */}
+          {/* Indicator Navigation Dots (Supports 3 slides) */}
           <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-1 flex-wrap px-4">
             {slideshowList.map((slide, idx) => (
               <button
@@ -220,6 +220,14 @@ export const Hero: React.FC<HeroProps> = ({ onSelectTrack, onNavigateSection }) 
                 title={`ดูภาพสไลด์ที่ ${idx + 1} จาก ${slideshowList.length}: ${slide.title}`}
               />
             ))}
+          </div>
+
+          {/* Clean minimal mobile caption placed BELOW image to never block the photo */}
+          <div className="sm:hidden text-center text-xs text-neutral-300 font-medium px-4 pt-1 flex items-center justify-center gap-2">
+            <span className="text-neutral-200">{activeSlide.title}</span>
+            <span className="text-[10px] text-amber-300/80 font-mono bg-neutral-900/90 border border-neutral-800 px-2 py-0.5 rounded-full">
+              {activeSlideIndex + 1}/{slideshowList.length}
+            </span>
           </div>
         </div>
 
